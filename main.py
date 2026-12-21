@@ -1,59 +1,51 @@
 #!/usr/bin/env python3
 """Funniest excuse for sleeping through your alarm - make.fun entry.
 
-Design notes (winner of a local pairwise tournament of 44 candidates,
-scored per judge criterion in brief order: an excuse for sleeping
-through an alarm and a funny one; the bigger laugh with setup and
-payoff landing fast; fresh and specific rather than a stock dead
-phone or broken alarm; something a real person would mutter half
-asleep, with a believable detail that makes the lie funnier; wastes
-no words):
-- The winner mishears the alarm as a doorbell and then confesses the
-  habit that kept the speaker in bed: pretending not to be home. That
-  is two turns in 86 characters - the mishearing explains sleeping
-  through it, and "what I always do" turns the excuse into a
-  character confession, with the strongest beat last: wasn't home.
-  The saturated families (dead phone, broken alarm, dream
-  cliffhanger, blanket as a person, brain loading, union legs,
-  future-me, meeting reschedule, cat switching the alarm off) were
-  all kept out of the pool or scored down before the bracket.
-- Runner-up, beaten 4-1 in the final: "I heard it through the wall,
-  felt sorry for whoever that was, and rolled over" (78 chars, 24 of
-  25). Dry and believable, but a single turn; the winner's habit
-  confession is the bigger laugh and the "Sorry," opening is the
-  half-asleep mutter the brief asks for. Semifinalists: letting the
-  alarm ring like an unknown number until it leaves a message (lost
-  1-4, a gag for the reader rather than a mutter), and blinking in
-  victory at 6:58 into 8:47 (lost 2-3, close to the saturated
-  closed-my-eyes meme).
-- Eight polish variants of the winner were tested and rejected:
-  adding "half asleep" and "until it gave up" lost the habit
-  confession and ran long; repeating "doorbells" wasted words and
-  dropped the muttered "Sorry"; the flat "I thought it was the
-  doorbell" form had no second turn; "stayed very still" traded the
-  confession for a physical detail; joining with "and" flattened the
-  colon's payoff pause; "nobody was home" generalised away the
-  personal admission; "wasn't in" is a less universal idiom; and "hid
-  in bed" was generic where the habit is specific.
-- Finisher re-evaluation against the judge brief in order, after
-  running the entry and reading its 86-character output back: (1) it
-  is an excuse for sleeping through the alarm - the sound was
-  misheard and the speaker's own habit did the rest, no snooze ask
-  anywhere; (2) setup and payoff land fast, mishearing then habit
-  confession, strongest beat last; (3) the doorbell-habit angle is
-  fresh and specific, clear of the stock dead phone and broken
-  alarm; (4) "Sorry," opens it as a half-asleep mutter and pretending
-  not to be home is the believable detail that makes the lie
-  funnier; (5) at 86 of 140 characters nothing is wasted - every
-  polish variant that cut or added a word scored worse. No real
-  defect found, so the winning line is kept unchanged; instead the
-  validator below now pins the properties this re-evaluation relied
-  on, so a later polish cannot quietly trade them away.
+Design notes (revision winner of a local pairwise tournament of 46
+new-family candidates, scored per judge criterion in brief order: an
+excuse for sleeping through an alarm and a funny one; the bigger
+laugh with setup and payoff landing fast; fresh and specific rather
+than a stock dead phone or broken alarm; something a real person
+would mutter half asleep, with a believable detail that makes the
+lie funnier; wastes no words):
+- The first entry, a dry 86-character doorbell line, scored only
+  about 56.8 percent in blind round 1 (rank 1565 of 5432): the
+  misheard-sound family is saturated in a field that large and the
+  laugh was too small. The revision pool therefore used only
+  families the first pool and the mediocre neighbours (encore,
+  rerun, dream commute, meeting vote) had not touched, at a fuller
+  93 to 129 characters with two or three beats and the strongest
+  beat last.
+- The winner is a three-beat scene: the 7:00 alarm rang, the speaker
+  counted down from ten to get up, and woke at 9:40 still somewhere
+  around seven. The two exact times are the believable detail and
+  the payoff at once - proof of sleeping through it, then the
+  blackout number last. Against the live doorbell line it won 4-1
+  per criterion (clearer excuse with the alarm named, bigger laugh,
+  fresher family, more specific detail; the shorter live line kept
+  only the wastes-no-words point), so the live entry was replaced.
+- Runner-up, beaten 2-1 in the final: "Sorry, I got up at seven,
+  felt how warm the bed still was, and climbed back in to say a
+  proper goodbye" (103 chars, 24 of 25). Sweet and physical, but the
+  alarm is only implied and the laugh is smaller than the countdown
+  blackout. Semifinalists: the sleep podcast still whispering "just
+  let go" (lost 0-2, niche next to the universal countdown) and the
+  rain day "cancelled by management" (lost 1-2, no alarm named).
+- Seven polish variants of the winner were tested; one won. Adding
+  "woke at 9:40" to the bracket form beat it 3-1 (proof of sleeping
+  through, a second time beat, same seven payoff, five characters
+  longer). Rejected: dropping the exact time (detail lost), a rocket
+  launch simile (a writer's gag, not a mutter), counting from five
+  to three (a smaller failure), "get up at seven" (the doubled seven
+  confuses clock and count), the shorter "I made it to seven" (the
+  blackout implication goes flat, and the bigger laugh outranks
+  saving words), and spelling out "half asleep" (the muttered
+  "Sorry," already says it).
 """
 
 import os
 
-ENTRY = "Sorry, it sounded like a doorbell, so I did what I always do: pretended I wasn't home."
+ENTRY = "Sorry, the 7:00 alarm rang, I counted down from ten to get up, and woke at 9:40 still somewhere around seven."
 
 
 def output_dir():
@@ -94,40 +86,43 @@ def validate_entry(text):
     # asleep for sleeping through the alarm - not a snooze request.
     # Pin the visible signals so a future polish cannot trade the
     # brief shape away for a punchline that floats free of it: the
-    # apologetic mutter first, the misheard sound, the habit
-    # confession, and the strongest beat last, in one finished
-    # sentence with no other sentence-ending punctuation inside it.
+    # apologetic mutter first, the alarm named with its exact time,
+    # the countdown that failed, the late waking time as proof, and
+    # the strongest beat last, in one finished sentence with no other
+    # sentence-ending punctuation inside it.
     assert text.startswith("Sorry,"), "half-asleep mutter first"
-    assert "doorbell" in text, "the misheard alarm"
-    assert "what I always do" in text, "the habit confession"
-    assert text.endswith("wasn't home."), "strongest beat last"
+    assert "7:00 alarm rang" in text, "the alarm, named with its time"
+    assert "counted down from ten" in text, "the failed countdown"
+    assert "woke at 9:40" in text, "proof of sleeping through it"
+    assert text.endswith("around seven."), "strongest beat last"
     assert text.endswith("."), "must end as a finished sentence"
     body = text[:-1]
     assert "." not in body, "one sentence only"
     assert "!" not in body, "one sentence only"
     assert "?" not in body, "one sentence only"
-    # Finisher hardening, pinning the exact properties the brief
-    # re-evaluation scored: plain printable ASCII only (no curly
-    # punctuation or ellipsis character to muddy the first read),
-    # exactly one terminal full stop and no other sentence-ending
-    # punctuation anywhere, a short spoken length well inside the
-    # 140-character gate, no ambiguous abbreviations (dotted ones
-    # already fail the one-sentence check above; these are the
-    # undotted forms), no doubled punctuation, and a single colon
-    # hinge between the habit and its payoff.
+    # Hardening, pinning the exact properties the revision tournament
+    # scored: plain printable ASCII only (no curly punctuation or
+    # ellipsis character to muddy the first read), exactly one
+    # terminal full stop and no other sentence-ending punctuation
+    # anywhere, a fuller spoken length well inside the 140-character
+    # gate (the dry short form scored mediocre in blind round 1), no
+    # ambiguous abbreviations (dotted ones already fail the
+    # one-sentence check above; these are the undotted forms), no
+    # doubled punctuation, and no colon - the two exact times carry
+    # the beats without a hinge.
     assert all(32 <= ord(ch) <= 126 for ch in text), "plain printable ASCII only"
     assert text.count(".") == 1, "exactly one terminal full stop"
     assert text.count("!") == 0, "no exclamation anywhere"
     assert text.count("?") == 0, "no question mark anywhere"
-    assert 70 <= len(text) <= 120, len(text)
+    assert 100 <= len(text) <= 125, len(text)
     words = [word.strip(",;:").lower() for word in text.split()]
-    assert 12 <= len(words) <= 20, len(words)
+    assert 18 <= len(words) <= 24, len(words)
     ambiguous = {"pls", "min", "mins", "approx", "etc", "mr", "mrs", "dr", "st", "vs"}
     assert not ambiguous.intersection(words), "no ambiguous abbreviations"
     assert ".." not in text, "no doubled punctuation"
     assert ",," not in text, "no doubled punctuation"
     assert "::" not in text, "no doubled punctuation"
-    assert text.count(":") == 1, "one payoff hinge"
+    assert text.count(":") == 2, "only the two exact times carry colons"
     encoded = text.encode("utf-8", "strict")
     assert encoded.decode("utf-8", "strict") == text, "valid UTF-8 text"
     return text
