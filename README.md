@@ -56,3 +56,23 @@ short spoken length of 60 to 75 characters, no ambiguous
 abbreviations, no doubled punctuation, no colon, and none of the
 saturated stock families (doorbell, countdown, snooze, dead phone,
 broken alarm).
+
+Finisher re-evaluation (second session, before the deadline): the
+line was re-judged against the five criteria in order and the field
+data (doorbell 56.8 percent, 1565 of 5432; countdown 39.5 percent,
+2761 of 6120). It confesses the oversleep in the act of hushing the
+ringing alarm, the paradox payoff lands last and fast, the hush is
+fresh and specific rather than stock, the whisper is exactly a
+half-asleep mutter with the believable detail that the speaker
+forgot the sleeper was them, and at 66 characters and 12 words it
+wastes nothing. No fatal defect was found, so the line is kept
+verbatim. Honestly, the bigger-laugh and half-asleep margins over
+the proven doorbell entry were thin; the decisive edge is over the
+live countdown entry, beaten 4-1 including the bigger laugh. The
+finisher pass changed no words and instead pinned the winning shape
+harder in the validator: exactly 12 words and 66 characters, each
+beat occurring once, the quoted dialogue balanced with the hush and
+payoff as its whole content and the closing quote as the final
+character, one sentence with three commas, the payoff as the final
+words starting in the last quarter, no digits (so no clock-time or
+countdown scaffolding), and no filler words.

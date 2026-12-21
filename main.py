@@ -51,6 +51,31 @@ a believable detail that makes the lie funnier; wastes no words):
   the line, a short spoken length, plain printable ASCII, and the
   absence of the saturated stock families - so no later polish can
   quietly trade one away.
+
+Finisher re-evaluation (second session, before the deadline): the
+line was re-judged criterion by criterion against the field data -
+the doorbell entry at 56.8 percent (1565 of 5432) and the countdown
+entry at 39.5 percent (2761 of 6120). On the first criterion it is
+an excuse for sleeping through the alarm, if a sly one: the alarm
+was ringing and the speaker, half asleep, hushed it instead of
+waking, which is the oversleep confessed in the act itself. On the
+second, the bigger laugh lands fast because the paradox is the last
+beat and nothing follows it. On the third it is fresh and specific:
+hushing the alarm like a person near a sleeper is not the stock dead
+phone or broken alarm. On the fourth it is exactly a half-asleep
+mutter, whispered, with the believable detail that the speaker
+forgot the sleeper was them. On the fifth it wastes no words at 66
+characters and 12 words. No fatal defect was found, so the line is
+kept verbatim. Honestly, against the proven doorbell entry the
+bigger-laugh and half-asleep margins were thin - the doorbell line
+was also dry and muttered - so this is a judged edge, not a rout;
+the decisive comparison is against the live countdown entry, which
+it beat 4-1 including the bigger laugh. The finisher pass therefore
+changed no words and instead pinned the winning shape harder in the
+validator: exact word count, each beat occurring once, the quoted
+dialogue balanced and closing the line, one sentence only, the
+payoff as the final words, no digits and so no clock-time or
+countdown scaffolding, and no filler words.
 """
 
 import os
@@ -149,6 +174,52 @@ def validate_entry(text):
     # No filler hinge words padding the setup before the payoff.
     assert "because" not in words and "basically" not in words
     assert "literally" not in words and "just" not in words
+    # Finisher pins: the exact winning shape, guarded mechanically.
+    # Twelve words, no word repeated, so no beat is padded or echoed
+    # and the wastes-no-words margin over the 72-character runner-up
+    # cannot be spent on a later edit.
+    assert len(words) == 12, len(words)
+    assert len(set(words)) == len(words), "no repeated word"
+    assert len(text) == 66, len(text)
+    # Every load-bearing beat occurs exactly once, in the exact
+    # phrasing that was scored: the apology, the half-asleep speaker,
+    # the whisper aimed at the alarm, the hush, and the payoff.
+    for beat in ("Sorry,", "half asleep I", "whispered to my alarm,",
+                 "Shh,", "you'll wake me"):
+        assert text.count(beat) == 1, beat
+    # The dialogue is balanced and self-contained: one opening quote
+    # directly before the hush, the contraction apostrophe inside the
+    # payoff, and one closing quote as the final character, with the
+    # quoted words exactly the hush plus the paradox and nothing else.
+    quote_open = text.index("'Shh,")
+    quote_close = len(text) - 1
+    assert text[quote_close] == "'", "closing quote is the last character"
+    assert text[quote_open + 1:quote_close] == "Shh, you'll wake me."
+    assert text[:quote_open].endswith("my alarm, "), "quote follows the alarm"
+    apostrophes = [i for i, ch in enumerate(text) if ch == "'"]
+    assert apostrophes[0] == quote_open, "first apostrophe opens the quote"
+    assert apostrophes[-1] == quote_close, "last apostrophe closes the quote"
+    assert quote_open < text.index("you'll") < quote_close
+    # One sentence only: the single full stop sits immediately before
+    # the closing quote, three commas carry the whole rhythm, and no
+    # other sentence terminator or hinge punctuation appears.
+    assert text.index(".") == len(text) - 2, "full stop ends the sentence"
+    assert text.count(",") == 3, "three commas, no more"
+    for mark in (";", "(", ")", chr(34)):
+        assert mark not in text, mark
+    # The payoff is literally the final words of the line, starting
+    # in the last quarter so setup cannot swell ahead of it.
+    assert words[-3:] == ["you'll", "wake", "me"], words[-3:]
+    assert words[-1] == "me", "payoff word last"
+    assert beat_payoff * 4 >= len(text) * 3, "payoff in the last quarter"
+    assert beat_hush > len(text) // 2, "hush after the midpoint"
+    # No digits anywhere: no clock time, no countdown arithmetic, no
+    # exact-time scaffolding of the kind round 2 punished.
+    assert not any(ch.isdigit() for ch in text), "no digits, no clock times"
+    # No filler or hedging words softening the mutter.
+    filler = {"really", "actually", "somehow", "accidentally", "maybe",
+              "probably", "thing", "stuff", "very", "quite", "well"}
+    assert not filler.intersection(words), "no filler words"
     return text
 
 
