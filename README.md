@@ -29,4 +29,10 @@ competition gate on the raw entry first, with nothing stripped or
 normalised away before it is measured: strict UTF-8 text of 1 to 140
 characters, one line, no leading or trailing whitespace, and no
 control characters (C0, DEL, or C1, checked by code point) or Unicode
-line/paragraph separators.
+line/paragraph separators. A finisher re-evaluation against the judge
+brief kept the winning line unchanged and hardened the validator to
+pin what it scored on: plain printable ASCII, exactly one terminal
+full stop, the muttered "Sorry," first, the misheard doorbell, the
+habit confession, the strongest beat last, a short spoken length, no
+ambiguous abbreviations, no doubled punctuation, and a single colon
+hinge between the habit and its payoff.

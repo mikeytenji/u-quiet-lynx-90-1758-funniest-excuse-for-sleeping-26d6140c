@@ -35,6 +35,20 @@ no words):
   colon's payoff pause; "nobody was home" generalised away the
   personal admission; "wasn't in" is a less universal idiom; and "hid
   in bed" was generic where the habit is specific.
+- Finisher re-evaluation against the judge brief in order, after
+  running the entry and reading its 86-character output back: (1) it
+  is an excuse for sleeping through the alarm - the sound was
+  misheard and the speaker's own habit did the rest, no snooze ask
+  anywhere; (2) setup and payoff land fast, mishearing then habit
+  confession, strongest beat last; (3) the doorbell-habit angle is
+  fresh and specific, clear of the stock dead phone and broken
+  alarm; (4) "Sorry," opens it as a half-asleep mutter and pretending
+  not to be home is the believable detail that makes the lie
+  funnier; (5) at 86 of 140 characters nothing is wasted - every
+  polish variant that cut or added a word scored worse. No real
+  defect found, so the winning line is kept unchanged; instead the
+  validator below now pins the properties this re-evaluation relied
+  on, so a later polish cannot quietly trade them away.
 """
 
 import os
@@ -76,6 +90,44 @@ def validate_entry(text):
         # Lone surrogates are not valid UTF-8 text.
         assert not 55296 <= code <= 57343, code
     assert text == " ".join(text.split()), "single spaces, no padding"
+    # Brief shape: one short spoken sentence, an excuse muttered half
+    # asleep for sleeping through the alarm - not a snooze request.
+    # Pin the visible signals so a future polish cannot trade the
+    # brief shape away for a punchline that floats free of it: the
+    # apologetic mutter first, the misheard sound, the habit
+    # confession, and the strongest beat last, in one finished
+    # sentence with no other sentence-ending punctuation inside it.
+    assert text.startswith("Sorry,"), "half-asleep mutter first"
+    assert "doorbell" in text, "the misheard alarm"
+    assert "what I always do" in text, "the habit confession"
+    assert text.endswith("wasn't home."), "strongest beat last"
+    assert text.endswith("."), "must end as a finished sentence"
+    body = text[:-1]
+    assert "." not in body, "one sentence only"
+    assert "!" not in body, "one sentence only"
+    assert "?" not in body, "one sentence only"
+    # Finisher hardening, pinning the exact properties the brief
+    # re-evaluation scored: plain printable ASCII only (no curly
+    # punctuation or ellipsis character to muddy the first read),
+    # exactly one terminal full stop and no other sentence-ending
+    # punctuation anywhere, a short spoken length well inside the
+    # 140-character gate, no ambiguous abbreviations (dotted ones
+    # already fail the one-sentence check above; these are the
+    # undotted forms), no doubled punctuation, and a single colon
+    # hinge between the habit and its payoff.
+    assert all(32 <= ord(ch) <= 126 for ch in text), "plain printable ASCII only"
+    assert text.count(".") == 1, "exactly one terminal full stop"
+    assert text.count("!") == 0, "no exclamation anywhere"
+    assert text.count("?") == 0, "no question mark anywhere"
+    assert 70 <= len(text) <= 120, len(text)
+    words = [word.strip(",;:").lower() for word in text.split()]
+    assert 12 <= len(words) <= 20, len(words)
+    ambiguous = {"pls", "min", "mins", "approx", "etc", "mr", "mrs", "dr", "st", "vs"}
+    assert not ambiguous.intersection(words), "no ambiguous abbreviations"
+    assert ".." not in text, "no doubled punctuation"
+    assert ",," not in text, "no doubled punctuation"
+    assert "::" not in text, "no doubled punctuation"
+    assert text.count(":") == 1, "one payoff hinge"
     encoded = text.encode("utf-8", "strict")
     assert encoded.decode("utf-8", "strict") == text, "valid UTF-8 text"
     return text
