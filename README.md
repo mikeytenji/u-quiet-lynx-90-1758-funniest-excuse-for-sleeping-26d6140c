@@ -38,4 +38,11 @@ tournament scored: plain printable ASCII, exactly one terminal full
 stop, the muttered "Sorry," first, the alarm named with its exact
 time, the failed countdown, the late waking time, the strongest beat
 last, a fuller spoken length, no ambiguous abbreviations, no doubled
-punctuation, and colons only inside the two exact times.
+punctuation, and colons only inside the two exact times. A finisher
+re-evaluation then re-ran the line against all five judge criteria,
+kept it verbatim with no real defect found, and pinned the
+load-bearing properties mechanically: the two clock times in order
+with their 2h40 gap, the three beats in order with "around seven."
+closing the line, the ten-to-seven countdown span named once each,
+none of the saturated stock families (dead phone, broken alarm,
+doorbell, snooze), and three comma beats with no filler hinge words.

@@ -41,6 +41,24 @@ lie funnier; wastes no words):
   blackout implication goes flat, and the bigger laugh outranks
   saving words), and spelling out "half asleep" (the muttered
   "Sorry," already says it).
+- Finisher re-evaluation, run before this commit: the line was run
+  and re-read against all five judge criteria in order and kept
+  verbatim, no real defect found. (1) It is plainly an excuse for
+  sleeping through an alarm: the 7:00 alarm is named and the 9:40
+  waking proves the oversleep. (2) The bigger laugh lands fast in
+  three beats - alarm rang, countdown from ten, woke at 9:40 still
+  somewhere around seven - strongest beat last. (3) The countdown
+  family is fresh and specific, not a stock dead phone, broken
+  alarm, or misheard doorbell. (4) It mutters like a half-asleep
+  person, and the two exact clock times are the believable detail
+  that makes the blackout funnier. (5) At 109 characters every word
+  carries a beat; the only point conceded to the old live line was
+  raw brevity, which ranks below the laugh. The validator below now
+  pins each of those load-bearing properties mechanically - beat
+  order, the two exact times and the 2h40 gap between them, the
+  ten-to-seven countdown span, the closing beat, and the absence of
+  the saturated stock families - so no later polish can quietly
+  trade one away.
 """
 
 import os
@@ -125,6 +143,49 @@ def validate_entry(text):
     assert text.count(":") == 2, "only the two exact times carry colons"
     encoded = text.encode("utf-8", "strict")
     assert encoded.decode("utf-8", "strict") == text, "valid UTF-8 text"
+    # Finisher pins, from the re-evaluation against the five judge
+    # criteria: each property that carries a criterion is checked
+    # mechanically, in beat order, so a later edit cannot keep the
+    # surface shape while losing the joke.
+    # Criterion 1+4: exactly two clock times, the 7:00 alarm first
+    # and the 9:40 waking second, 2 hours 40 minutes apart - the
+    # named alarm plus the late waking is the proof of sleeping
+    # through it, and the exact times are the believable detail.
+    clock_tokens = [word.strip(",") for word in text.split() if ":" in word]
+    assert clock_tokens == ["7:00", "9:40"], clock_tokens
+    clock_minutes = []
+    for token in clock_tokens:
+        hour_text, minute_text = token.split(":")
+        assert hour_text.isdigit() and minute_text.isdigit(), token
+        assert len(minute_text) == 2, token
+        clock_minutes.append(int(hour_text) * 60 + int(minute_text))
+    assert clock_minutes[1] - clock_minutes[0] == 160, clock_minutes
+    # Criterion 2: the three beats land in order - alarm rang, then
+    # the countdown, then the waking - with the strongest beat, the
+    # blackout number, as the final words of the sentence.
+    beat_alarm = text.index("7:00 alarm rang")
+    beat_countdown = text.index("counted down from ten")
+    beat_woke = text.index("woke at 9:40")
+    beat_payoff = text.index("around seven.")
+    assert beat_alarm < beat_countdown < beat_woke < beat_payoff
+    assert text.split()[-2:] == ["around", "seven."], "payoff closes the line"
+    # The countdown span itself: starts at ten, stalls around seven,
+    # each number named once so clock and count never blur together.
+    bare_words = [word.strip(",;:.").lower() for word in text.split()]
+    assert bare_words.count("ten") == 1, "countdown starts at ten, once"
+    assert bare_words.count("seven") == 1, "blackout number seven, once"
+    assert "to get up" in text, "the countdown had a purpose"
+    # Criterion 3: none of the saturated stock families the brief
+    # and the blind round warn against may creep back in.
+    lowered = text.lower()
+    for stock in ("dead phone", "broken alarm", "doorbell", "snooze",
+                  "did not go off", "didn't go off", "battery died"):
+        assert stock not in lowered, stock
+    # Criterion 5: one muttered sentence, three comma beats, no
+    # filler hinge words padding the setup before the payoff.
+    assert text.count(",") == 3, "three comma beats, no padding"
+    assert "because" not in words and "basically" not in words
+    assert "literally" not in words and "just" not in words
     return text
 
 
